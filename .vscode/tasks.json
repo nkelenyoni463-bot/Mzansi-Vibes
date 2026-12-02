@@ -1,0 +1,58 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install Events Hero Image",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs');fs.mkdirSync('public',{recursive:true});fs.copyFileSync(String.raw`C:\\Users\\AFR-HUB\\AppData\\Roaming\\Code\\agentSessionData\\dea62162-1330-4864-b9a4-ca18c7bf7256\\attachments\\9c98c265-7787-4596-8bf1-aaa45322f556\\ZIYAWA_ Find South African Vibes.png`,'public/events-hero.png')"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Copy Events Hero Image",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs'); fs.mkdirSync('public',{recursive:true}); fs.copyFileSync('C:\\\\Users\\\\AFR-HUB\\\\AppData\\\\Roaming\\\\Code\\\\agentSessionData\\\\dea62162-1330-4864-b9a4-ca18c7bf7256\\\\attachments\\\\9c98c265-7787-4596-8bf1-aaa45322f556\\\\ZIYAWA_ Find South African Vibes.png','public\\\\events-hero.png');"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Typecheck Club Engagement",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"typecheck"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Add attached homepage banner",
+			"type": "shell",
+			"command": "copy",
+			"args": [
+				"\"C:\\Users\\AFR-HUB\\AppData\\Roaming\\Code\\agentSessionData\\a02d6e1b-ba60-4e11-846b-441d5583e8da\\attachments\\33f09d38-de5a-4ff8-9b1d-0b7d5ac64d94\\Mzansi Vibes_ Drinks, Skyline & Energy.png\"",
+				"\"C:\\Users\\AFR-HUB\\Desktop\\ZIYAWA\\public\\mzansi-vibes-drinks-skyline-energy.png\""
+			]
+		},
+		{
+			"label": "Check homepage banner dimensions",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs'); const b=fs.readFileSync('public/mzansi-vibes-drinks-skyline-energy.png'); console.log(b.readUInt32BE(16)+'x'+b.readUInt32BE(20));"
+			]
+		}
+	]
+}
