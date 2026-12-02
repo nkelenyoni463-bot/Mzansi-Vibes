@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { AmbientMusic } from "@/components/layout/ambient-music";
 import { getSessionUser } from "@/lib/auth";
 
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
@@ -23,7 +22,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-ZA">
       <body className={`${sans.variable} ${display.variable} min-h-screen font-sans antialiased`}>
         <Navbar profile={profile} />
-        <AmbientMusic />
         <main className="mx-auto min-h-[70vh] max-w-6xl px-4 py-8">{children}</main>
         <Footer />
       </body>

@@ -23,13 +23,7 @@ export function AdminDashboard({
   breaches: { id: string; title: string; description: string; status: string; created_at: string }[];
 }) {
   const [tab, setTab] = useState("Clubs");
-  const [liveData, setLiveData] = useState<{ broadcasts: Array<Record<string, unknown>>; reports: Array<Record<string, unknown>> }>({ broadcasts: [], reports: [] });
   const router = useRouter();
-
-  async function loadLive() {
-    const res = await fetch("/api/live/admin");
-    if (res.ok) setLiveData(await res.json());
-  }
 
   async function mutateClub(id: string, patch: Record<string, unknown>) {
     await fetch("/api/admin/clubs", {
@@ -57,59 +51,16 @@ export function AdminDashboard({
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
-        {["Clubs", "Live", "Users", "Payments", "Featured", "Breaches"].map((t) => (
+        {["Clubs", "Users", "Payments", "Featured", "Breaches"].map((t) => (
           <button
             key={t}
-            onClick={() => { setTab(t); if (t === "Live") void loadLive(); }}
+            onClick={() => setTab(t)}
             className={`rounded-full px-4 py-2 text-sm ${tab === t ? "bg-[var(--gold)] text-[#1a1410]" : "border border-[var(--gold-border)] text-[var(--gold)]"}`}
           >
             {t}
           </button>
         ))}
       </div>
-
-      {tab === "Live" && (
-        <div className="space-y-4">
-          <h2 className="text-xl">ZIYAWA LIVE management</h2>
-          <div className="overflow-x-auto rounded-2xl border border-[var(--gold-border)]">
-            <table className="w-full text-left text-sm">
-              <thead><tr><th className="p-3">Broadcast</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody>
-                {liveData.broadcasts.map((b) => (
-                  <tr key={String(b.id)} className="border-t border-[var(--gold-border)]">
-                    <td className="p-3">{String(b.title)}</td>
-                    <td>{String(b.status)}</td>
-                    <td className="space-x-2 p-3">
-                      <Button size="sm" variant="danger" onClick={async () => {
-                        const reason = prompt("Reason for emergency stop:");
-                        if (!reason) return;
-                        await fetch("/api/live/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ broadcastId: b.id, action: "stop", reason }) });
-                        await loadLive();
-                      }}>Emergency stop</Button>
-                      <Button size="sm" variant="outline" onClick={async () => {
-                        const reason = prompt("Reason for suspending live privileges:");
-                        if (!reason) return;
-                        await fetch("/api/live/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clubId: b.club_id, action: "suspend_venue", reason }) });
-                        await loadLive();
-                      }}>Suspend venue</Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="rounded-2xl border border-[var(--gold-border)] p-4">
-            <h3 className="mb-3 text-[var(--gold)]">Reports</h3>
-            {liveData.reports.length === 0 ? <p className="text-sm text-zinc-400">No reports.</p> : (
-              <ul className="space-y-2 text-sm">
-                {liveData.reports.map((r) => <li key={String(r.id)} className="border-b border-[var(--gold-border)] pb-2">
-                  {String(r.reason)} · {String(r.status)} · {r.details ? String(r.details) : "No details"}
-                </li>)}
-              </ul>
-            )}
-          </div>
-        </div>
-      )}
 
       {tab === "Clubs" && (
         <div className="overflow-x-auto rounded-2xl border border-[var(--gold-border)]">

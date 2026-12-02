@@ -72,12 +72,6 @@ export default async function ClubPage({ params }: { params: Promise<{ id: strin
   ]);
 
   const typed = club as Club;
-  const { data: activeLive } = await supabase
-    .from("live_public_broadcasts")
-    .select("id, title")
-    .eq("club_id", id)
-    .in("status", ["LIVE", "RECONNECTING"])
-    .maybeSingle();
   const open = isOpenNow(typed.working_hours);
   const socials = typed.social_links || {};
   return (
@@ -98,11 +92,6 @@ export default async function ClubPage({ params }: { params: Promise<{ id: strin
           </p>
           {typed.description && <p className="club-profile-summary">{typed.description}</p>}
           <div className="club-profile-actions">
-            {activeLive && (
-              <Link className="club-profile-directions" href={`/live/${activeLive.id}`}>
-                <span className="live-badge">LIVE</span> {activeLive.title}
-              </Link>
-            )}
             <Link className="club-profile-directions" href={`/clubs/${typed.id}/directions`}>
               <MapPinned aria-hidden /> Get directions
             </Link>

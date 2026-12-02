@@ -22,7 +22,6 @@ export function Navbar({ profile }: { profile: Profile | null }) {
   const links = [
     { href: "/", label: "Discover" },
     { href: "/events", label: "Events" },
-    { href: "/live", label: "ZIYAWA LIVE" },
     { href: "/search", label: "Search" },
     ...(profile ? [{ href: "/favorites", label: "Favorites" }] : []),
     ...(profile?.role === "club_owner" ? [{ href: "/dashboard", label: "Owner" }] : []),

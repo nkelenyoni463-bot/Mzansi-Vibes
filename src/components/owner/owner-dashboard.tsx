@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Building2, CalendarDays, CreditCard, Crown, Images, Radio, Utensils, Wine } from "lucide-react";
+import { Building2, CalendarDays, CreditCard, Crown, Images, Utensils, Wine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,15 +13,13 @@ import { PayFastCheckout } from "@/components/payments/payfast-checkout";
 import { SA_PROVINCES, WEEKDAYS, WEEKDAY_LABELS } from "@/lib/constants";
 import { formatRand } from "@/lib/utils";
 import type { Club, FoodMenuItem, GalleryImage, Payment, Subscription } from "@/lib/types";
-import { LiveStudio } from "@/components/owner/live-studio";
 import { EventManager } from "@/components/owner/event-manager";
 
-const tabs = ["Profile", "Events", "Live", "Food", "Gallery", "Billing"] as const;
+const tabs = ["Profile", "Events", "Food", "Gallery", "Billing"] as const;
 const musicGenres = ["Amapiano", "Afrobeats", "House", "Hip-hop", "Gqom", "R&B", "Kwaito", "Jazz", "Other"];
 const tabIcons = {
   Profile: Building2,
   Events: CalendarDays,
-  Live: Radio,
   Food: Utensils,
   Gallery: Images,
   Billing: CreditCard,
@@ -175,7 +173,6 @@ export function OwnerDashboard({
       </nav>
 
       {tab === "Events" && <EventManager />}
-      {tab === "Live" && <LiveStudio club={club} />}
 
       {tab === "Profile" && (
         <div className="owner-dashboard-panel owner-profile-grid grid gap-4 md:grid-cols-2">

@@ -141,34 +141,3 @@ export type ClubWithRelations = Club & {
   subscriptions?: Subscription[];
 };
 
-export type LiveBroadcastType = "VENUE_CAMERA" | "DJ_PERFORMANCE";
-export type LiveBroadcastStatus =
-  | "DRAFT" | "SCHEDULED" | "PREPARING" | "READY" | "LIVE"
-  | "RECONNECTING" | "ENDED" | "FAILED" | "CANCELLED" | "SUSPENDED";
-
-export type LiveBroadcast = {
-  id: string;
-  club_id: string;
-  created_by: string;
-  type: LiveBroadcastType;
-  title: string;
-  description: string | null;
-  performer_name: string | null;
-  event_name: string | null;
-  poster_url: string | null;
-  status: LiveBroadcastStatus;
-  scheduled_start_at: string | null;
-  scheduled_end_at: string | null;
-  started_at: string | null;
-  ended_at: string | null;
-  provider: string;
-  provider_input_id: string | null;
-  provider_playback_id: string | null;
-  failure_reason: string | null;
-  rights_acknowledged: boolean;
-  privacy_acknowledged: boolean;
-  last_provider_sync_at: string | null;
-  created_at: string;
-  updated_at: string;
-  clubs?: Pick<Club, "id" | "company_name" | "city" | "province" | "address" | "cover_image_url" | "slug">;
-};
