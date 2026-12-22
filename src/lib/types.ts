@@ -135,6 +135,70 @@ export type PublicClubEvent = Omit<ClubEvent, "created_by"> & {
   venue_slug: string | null;
 };
 
+export type LiveBroadcastType = "VENUE_CAMERA" | "DJ_PERFORMANCE";
+export type LiveBroadcastStatus =
+  | "DRAFT"
+  | "SCHEDULED"
+  | "PREPARING"
+  | "READY"
+  | "LIVE"
+  | "RECONNECTING"
+  | "ENDED"
+  | "FAILED"
+  | "CANCELLED"
+  | "SUSPENDED";
+
+export type LiveBroadcast = {
+  id: string;
+  club_id: string;
+  created_by: string;
+  type: LiveBroadcastType;
+  title: string;
+  description: string | null;
+  performer_name: string | null;
+  event_name: string | null;
+  poster_url: string | null;
+  status: LiveBroadcastStatus;
+  scheduled_start_at: string | null;
+  scheduled_end_at: string | null;
+  started_at: string | null;
+  ended_at: string | null;
+  provider: string;
+  provider_input_id: string | null;
+  provider_playback_id: string | null;
+  failure_reason: string | null;
+  rights_acknowledged: boolean;
+  privacy_acknowledged: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PublicLiveBroadcast = Pick<
+  LiveBroadcast,
+  | "id"
+  | "club_id"
+  | "type"
+  | "title"
+  | "description"
+  | "performer_name"
+  | "event_name"
+  | "poster_url"
+  | "status"
+  | "scheduled_start_at"
+  | "scheduled_end_at"
+  | "started_at"
+  | "ended_at"
+  | "provider_playback_id"
+  | "created_at"
+> & {
+  club_name: string;
+  city: string;
+  province: string;
+  address: string;
+  club_cover_image_url: string | null;
+  club_slug: string | null;
+};
+
 export type ClubWithRelations = Club & {
   food_menu_items?: FoodMenuItem[];
   club_gallery?: GalleryImage[];

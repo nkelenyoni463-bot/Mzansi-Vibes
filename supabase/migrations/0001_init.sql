@@ -140,7 +140,6 @@ create index if not exists clubs_name_idx on public.clubs using gin (to_tsvector
 create index if not exists clubs_featured_idx on public.clubs (is_featured) where is_featured = true;
 create index if not exists payments_club_idx on public.payments (club_id, payment_date desc);
 create index if not exists subscriptions_club_idx on public.subscriptions (club_id);
-
 create or replace function public.set_updated_at()
 returns trigger language plpgsql as $$
 begin

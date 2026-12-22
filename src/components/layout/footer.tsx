@@ -10,8 +10,10 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem] text-zinc-300">
           <Link className="hover:text-[var(--gold)]" href="/">Home</Link>
+          <Link className="hover:text-[var(--gold)]" href="/live">Live</Link>
           <Link className="hover:text-[var(--gold)]" href="/search">Lounge &amp; Shisanyama</Link>
           <Link className="hover:text-[var(--gold)]" href="/events">Events</Link>
+          <Link className="hover:text-[var(--gold)]" href="/drinks">Drinks</Link>
           <Link className="hover:text-[var(--gold)]" href="/register/owner">List your venue</Link>
           <Link className="hover:text-[var(--gold)]" href="/account">Account</Link>
           <Link className="hover:text-[var(--gold)]" href="/privacy">Privacy</Link>

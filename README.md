@@ -22,7 +22,8 @@ copy .env.example .env.local
 4. Auth settings: disable email confirmation for local testing (or keep it on — owners will finish listing after first login).
 5. Add your emails to `ADMIN_EMAILS` (comma-separated). Those accounts become admins after login via `/api/auth/bootstrap`.
 6. PayFast: sandbox merchant ID/key/passphrase. Set `notify_url` publicly (ngrok or Vercel) so ITN can reach `/api/payfast/notify`.
-7. Install and run:
+7. For live streaming, configure `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_STREAM_CUSTOMER_CODE`.
+8. Install and run:
 
 ```bash
 npm install
@@ -42,20 +43,20 @@ Open [http://localhost:3000](http://localhost:3000).
 | Path | Role |
 | --- | --- |
 | `/` `/search` `/events` `/clubs/[id]` | Public discovery |
+| `/live` | Public live broadcasts |
 | `/register` `/favorites` | Vibe seekers |
-| `/register/owner` `/subscribe` `/dashboard` | Club owners |
+| `/register/owner` `/subscribe` `/dashboard` `/dashboard/live` | Club owners |
 | `/admin` | Admins |
 | `/privacy` | POPIA policy + Information Officer |
-
-## Payments
-
-ITN handler: `POST /api/payfast/notify` — MD5 signature + PayFast server validation. Successful payment sets club `status = active`. Failed payments lapse the subscription; after a 5-day grace window the listing is hidden (`canceled`).
-
 
 ### Production deployment
 
 - Set the Supabase service role key in Vercel.
 - Set `NEXT_PUBLIC_SITE_URL` to the public HTTPS origin.
+
+## Payments
+
+ITN handler: `POST /api/payfast/notify` — MD5 signature + PayFast server validation. Successful payment sets club `status = active`. Failed payments lapse the subscription; after a 5-day grace window the listing is hidden (`canceled`).
 
 ### Manual acceptance checklist
 

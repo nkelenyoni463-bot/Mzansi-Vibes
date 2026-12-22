@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Building2, CalendarDays, CreditCard, Crown, Images, Utensils, Wine } from "lucide-react";
+import { Building2, CalendarDays, CreditCard, Crown, Images, Radio, Utensils, Wine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -149,6 +149,9 @@ export function OwnerDashboard({
           <span>{club.status === "active" ? "Your listing is live" : "Finish setting up your listing"}</span>
           <Link href="/dashboard/drinks" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold)] underline underline-offset-4">
             <Wine aria-hidden className="h-4 w-4" /> Manage drinks menu
+          </Link>
+          <Link href="/dashboard/live" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold)] underline underline-offset-4">
+            <Radio aria-hidden className="h-4 w-4" /> Manage live broadcasts
           </Link>
           {club.status !== "active" && <PayFastCheckout clubId={club.id} />}
         </div>
