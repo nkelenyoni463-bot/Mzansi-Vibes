@@ -23,5 +23,11 @@ export function slugify(value: string) {
 }
 
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000";
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+
+  if (process.env.NODE_ENV === "development") {
+    return configuredUrl || "http://localhost:3000";
+  }
+
+  return "https://mzansi-vibes.vercel.app";
 }
