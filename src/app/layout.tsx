@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     template: "%s · ZIYAWA",
   },
   description: "Discover South African clubs and venues. Nightlife, menus, hours, and more.",
+  verification: {
+    google: "2pKjd-cDyfL4Hlt8MEK1AMMKuZWPbKYS2xVDvhRuOuw",
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
