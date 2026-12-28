@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./logo";
@@ -38,6 +39,16 @@ export function Navbar({ profile }: { profile: Profile | null }) {
         <nav className="site-navbar-links hidden items-center gap-6 md:flex" aria-label="Main">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="site-navbar-link">
+              {l.href === "/account" && profile?.profile_image_url && (
+                <Image
+                  src={profile.profile_image_url}
+                  alt=""
+                  width={28}
+                  height={28}
+                  unoptimized
+                  className="site-navbar-profile-image"
+                />
+              )}
               {l.label}
             </Link>
           ))}
@@ -72,9 +83,19 @@ export function Navbar({ profile }: { profile: Profile | null }) {
             <Link
               key={l.href}
               href={l.href}
-              className="site-navbar-mobile-link block text-zinc-200"
+              className="site-navbar-mobile-link text-zinc-200"
               onClick={() => setOpen(false)}
             >
+              {l.href === "/account" && profile?.profile_image_url && (
+                <Image
+                  src={profile.profile_image_url}
+                  alt=""
+                  width={28}
+                  height={28}
+                  unoptimized
+                  className="site-navbar-profile-image"
+                />
+              )}
               {l.label}
             </Link>
           ))}

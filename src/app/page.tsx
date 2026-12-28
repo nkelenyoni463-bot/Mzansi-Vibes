@@ -3,7 +3,6 @@ import { ClubGrid } from "@/components/clubs/club-grid";
 import { getFavoriteIds, getFeaturedClubs } from "@/lib/clubs";
 import { getSessionUser } from "@/lib/auth";
 import Link from "next/link";
-import Image from "next/image";
 import { CalendarDays, Sofa } from "lucide-react";
 import { Suspense } from "react";
 
@@ -12,22 +11,17 @@ export default async function HomePage() {
   const [clubs, favoriteIds] = await Promise.all([getFeaturedClubs(), getFavoriteIds(user?.id)]);
   return (
     <div className="home-page">
-      <section className="home-hero" aria-label="Search venues">
+      <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="home-hero-content">
-          <div className="home-hero-visual">
-            <Image
-              className="home-hero-banner"
-              src="/mzansi-vibes-drinks-skyline-energy.png"
-              alt="Mzansi Vibes - Find Your Vibe. Anywhere in Mzansi."
-              width={1152}
-              height={768}
-              priority
-            />
-            <div className="home-search">
-              <Suspense>
-                <SearchFilters compact />
-              </Suspense>
-            </div>
+          <div className="home-hero-copy">
+            <p className="home-hero-eyebrow">Good nights start here</p>
+            <h1 id="home-hero-title">Find your next <span>Mzansi moment.</span></h1>
+            <p>Discover lounges, shisanyamas and local spots worth going out for.</p>
+          </div>
+          <div className="home-search">
+            <Suspense>
+              <SearchFilters compact />
+            </Suspense>
           </div>
         </div>
       </section>

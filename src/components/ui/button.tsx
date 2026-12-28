@@ -7,7 +7,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#f4c65e] to-[#e8a43c] text-[#1a1410] shadow-[0_8px_24px_rgba(232,164,60,0.16)] hover:brightness-110",
+          "bg-gradient-to-r from-[#b84c3d] to-[#8f3543] text-white shadow-[0_8px_24px_rgba(143,53,67,0.18)] hover:brightness-110",
         outline:
           "border border-[var(--gold-border)] bg-transparent text-[var(--gold)] hover:bg-[var(--gold-muted)]",
         ghost: "text-[var(--gold)] hover:bg-[var(--gold-muted)]",

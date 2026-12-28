@@ -8,6 +8,7 @@ export type Profile = {
   role: UserRole;
   first_name: string | null;
   last_name: string | null;
+  profile_image_url: string | null;
   email: string;
   popia_consent: boolean;
   popia_consented_at: string | null;
