@@ -4563,3 +4563,76 @@ body:has(.home-page) .home-promo {
     height: 4.5rem;
   }
 }
+
+.auth-card-eyebrow,
+.auth-links a {
+  color: var(--gold);
+}
+
+.auth-input:focus-visible {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px var(--gold-muted);
+}
+
+.auth-submit {
+  background: linear-gradient(110deg, #b84c3d, #8f3543) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(143, 53, 67, 0.2);
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: linear-gradient(110deg, #c45b4b, #9d3c4b) !important;
+  box-shadow: 0 10px 28px rgba(143, 53, 67, 0.27);
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input {
+  padding-right: 3.2rem;
+}
+
+.password-visibility-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  color: #6b625a;
+  transform: translateY(-50%);
+}
+
+.password-visibility-toggle:hover {
+  background: var(--gold-muted);
+  color: var(--gold);
+}
+
+.password-visibility-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.password-visibility-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.password-requirement {
+  margin-top: 0.4rem;
+  color: #6b625a;
+  font-size: 0.78rem;
+}
+
+.auth-success {
+  border: 1px solid rgba(47, 125, 83, 0.28);
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  background: #f0f8f2;
+  color: #235a39;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}

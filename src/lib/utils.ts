@@ -26,7 +26,9 @@ export function getSiteUrl() {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
 
   if (process.env.NODE_ENV === "development") {
-    return configuredUrl || "http://localhost:3000";
+    return configuredUrl && /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(configuredUrl)
+      ? configuredUrl
+      : "http://localhost:3000";
   }
 
   return "https://mzansi-vibes.vercel.app";
