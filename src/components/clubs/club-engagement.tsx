@@ -74,7 +74,7 @@ export function ClubEngagement({
     });
   }
 
-  async function share(platform: string, url: string) {
+  async function share(platform: string) {
     const res = await fetch(`/api/clubs/${clubId}/share`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -85,7 +85,7 @@ export function ClubEngagement({
   }
 
   function openSocial(url: string, platform: string) {
-    void share(platform, url);
+    void share(platform);
     window.open(url, "_blank", "noopener,noreferrer,width=720,height=520");
   }
 
@@ -93,7 +93,7 @@ export function ClubEngagement({
     const url = window.location.href;
     await navigator.clipboard.writeText(url);
     setCopied(true);
-    await share("copy", url);
+    await share("copy");
     window.setTimeout(() => setCopied(false), 1600);
   }
 
@@ -102,7 +102,7 @@ export function ClubEngagement({
     if (navigator.share) {
       try {
         await navigator.share({ title: clubName, url });
-        await share("native", url);
+        await share("native");
       } catch {
         // User cancelled the native share sheet.
       }
