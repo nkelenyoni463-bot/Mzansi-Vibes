@@ -1,39 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireOwnerClub } from "@/lib/owner";
-import { DRINK_CATEGORIES, isValidDrinkPrice } from "@/lib/drinks";
-
-function validDrink(body: Record<string, unknown>, userId: string, clubId: string) {
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const brand = typeof body.brand === "string" ? body.brand.trim() : "";
-  const packageSize = typeof body.package_size === "string" ? body.package_size.trim() : "";
-  const category = body.category;
-  const volume = body.volume_ml;
-  const imageUrl = body.image_url;
-  const imagePrefix = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/drink-images/${userId}/${clubId}/`;
-
-  if (
-    !name || name.length > 120 ||
-    brand.length > 100 ||
-    !packageSize || packageSize.length > 80 ||
-    typeof category !== "string" || !DRINK_CATEGORIES.includes(category as (typeof DRINK_CATEGORIES)[number]) ||
-    !isValidDrinkPrice(body.price) ||
-    (volume !== null && volume !== undefined && (!Number.isInteger(volume) || Number(volume) < 1 || Number(volume) > 20000)) ||
-    (imageUrl !== null && imageUrl !== undefined &&
-      (typeof imageUrl !== "string" || !imageUrl.startsWith(imagePrefix)))
-  ) return null;
-
-  return {
-    name,
-    brand,
-    package_size: packageSize,
-    category,
-    volume_ml: volume ?? null,
-    description: typeof body.description === "string" ? body.description.trim().slice(0, 500) || null : null,
-    image_url: imageUrl ?? null,
-    price: body.price,
-    availability: typeof body.availability === "boolean" ? body.availability : true,
-  };
-}
+import { validateVenueDrink } from "@/lib/venue-drink-validation";
 
 export async function POST(request: Request) {
   const ctx = await requireOwnerClub();
@@ -42,7 +9,7 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ error: "Invalid drink details." }, { status: 400 });
   }
-  const values = validDrink(body as Record<string, unknown>, ctx.userId, ctx.clubId);
+  const values = validateVenueDrink(body as Record<string, unknown>, ctx.userId, ctx.clubId);
   if (!values) return NextResponse.json({ error: "Check the drink name, category, package, price, volume and image." }, { status: 400 });
 
   const { data, error } = await ctx.supabase
@@ -65,7 +32,7 @@ export async function PUT(request: Request) {
   if (typeof record.id !== "string" || !record.id) {
     return NextResponse.json({ error: "Drink id is required." }, { status: 400 });
   }
-  const values = validDrink(record, ctx.userId, ctx.clubId);
+  const values = validateVenueDrink(record, ctx.userId, ctx.clubId);
   if (!values) return NextResponse.json({ error: "Check the drink name, category, package, price, volume and image." }, { status: 400 });
 
   const { data, error } = await ctx.supabase
